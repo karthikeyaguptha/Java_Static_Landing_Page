@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description"
+          content="Core Java concepts explained with examples – Variables, Data Types, OOP, Exception Handling, Collections"/>
+    <title>Core Java Concepts</title>
+
+
+    <style>
+        :root {
+          --primary: #1e40af;
+          --secondary: #0f172a;
+          --bg: #f8fafc;
+          --text: #1f2937;
+          --code-bg: #0f172a;
+          --code-text: #e5e7eb;
+        }
+
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+
+        body {
+          font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+          line-height: 1.7;
+          background: var(--bg);
+          color: var(--text);
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+        }
+
+        header {
+          position: sticky;
+          top: 0;
+          background: rgba(255,255,255,0.95);
+          backdrop-filter: blur(6px);
+          border-bottom: 1px solid #e5e7eb;
+          z-index: 1000;
+        }
+
+        nav {
+          max-width: 1100px;
+          margin: auto;
+          padding: 1rem;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+
+        nav a {
+          text-decoration: none;
+          margin-left: 0.75rem;
+          padding: 0.4rem 0.75rem;
+          font-weight: 600;
+          font-size: 0.95rem;
+          color: var(--secondary);
+          border-radius: 999px;
+          transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        nav a:hover {
+          color: white;
+          background: var(--primary);
+        }
+
+        .container {
+          max-width: 1100px;
+          margin: auto;
+          padding: 2rem 1rem;
+        }
+
+        section {
+          margin-bottom: 4rem;
+          scroll-margin-top: 90px;
+        }
+
+        section:last-of-type {
+          margin-bottom: 1.5rem;
+        }
+
+        h1 {
+          font-size: 2.5rem;
+          margin-bottom: 1rem;
+          color: var(--secondary);
+        }
+
+        h2 {
+          font-size: 1.8rem;
+          margin-bottom: 0.5rem;
+          color: var(--primary);
+        }
+
+        p {
+          margin-bottom: 1rem;
+        }
+
+        ul {
+          margin-left: 1.2rem;
+          margin-bottom: 1rem;
+        }
+
+        pre {
+          background: var(--code-bg);
+          color: var(--code-text);
+          padding: 1rem;
+          overflow-x: auto;
+          border-radius: 8px;
+          font-size: 0.9rem;
+          margin-top: 1rem;
+        }
+
+        /* Highlight boxes for key collections */
+
+        /* ===== Code Tabs (Java | Selenium) ===== */
+        .code-tabs {
+          margin-top: 1rem;
+          border-radius: 8px;
+          overflow: hidden;
+          background: #020617;
+        }
+
+        .tab-header {
+          display: flex;
+          background: #020617;
+          border-bottom: 1px solid #1e293b;
+        }
+
+        .tab-header button {
+          flex: 1;
+          padding: 0.6rem 1rem;
+          cursor: pointer;
+          background: transparent;
+          border: none;
+          color: #94a3b8;
+          font-weight: 600;
+        }
+
+        .tab-header button.active {
+          color: #e5e7eb;
+          border-bottom: 2px solid #3b82f6;
+          background: #020617;
+        }
+
+        .tab-content {
+          display: none;
+        }
+
+        .tab-content.active {
+          display: block;
+        }
+        .highlight-boxes {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+          gap: 1rem;
+          margin: 1.5rem 0;
+        }
+
+        .highlight-box {
+          border: 2px solid var(--primary);
+          border-radius: 8px;
+          padding: 1rem;
+          background: #eef2ff;
+        }
+
+        .highlight-box h4 {
+          margin-bottom: 0.5rem;
+          color: var(--secondary);
+        }
+
+        .highlight-box p {
+          margin-bottom: 0;
+          font-size: 0.95rem;
+        }
+
+        footer {
+          background: #020617;
+          color: #cbd5f5;
+          text-align: center;
+          padding: 1.5rem;
+        }
+
+        html {
+          scroll-behavior: smooth;
+        }
+
+        @media (max-width: 768px) {
+          nav {
+            flex-direction: column;
+            gap: 0.75rem;
+          }
+          nav a {
+            margin-left: 0;
+          }
+        }
+        }
+    </style>
+
+    <!-- ===== Phase 1 Enhancements CSS (NON-INTRUSIVE) ===== -->
+    <style>
+        /* Active nav link (Scroll Spy) */
+        nav a.active {
+          background: var(--primary);
+          color: white;
+        }
+
+
+    </style>
+
+    <!-- Badges -->
+    <style>
+        .badge {
+          display: inline-block;
+          padding: 2px 8px;
+          border-radius: 999px;
+          font-size: 0.75rem;
+          font-weight: 600;
+          margin-right: 6px;
+        }
+        .badge-selenium { background:#0ea5e9; color:white; }
+        .badge-java { background:#7c3aed; color:white; }
+    </style>
+    <!-- Prism.js Syntax Highlighting -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/prismjs/themes/prism-tomorrow.min.css">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/prismjs/plugins/line-numbers/prism-line-numbers.css">
+
+</head>
+<body>
+
+<header>
+    <nav>
+        <strong>Core Java</strong>
+        <div>
+            <a href="#variables">Variables</a>
+            <a href="#datatypes">Data Types</a>
+            <a href="#arrays">Arrays</a>
+            <a href="#control">Control</a>
+            <a href="#oop">OOP</a>
+            <a href="#exceptions">Exceptions</a>
+            <a href="#collections">Collections</a>
+        </div>
+    </nav>
+</header>
+
+<main class="container" style="flex:1;">
+
+    <section id="variables">
+        <h1>Core Java Concepts</h1>
+        <h2>Variables – Senior QA & Automation Perspective</h2>
+        <p>For senior QAs, variables are not just containers for data; they are fundamental to <strong>configuration
+            management, framework stability, maintainability, and parallel execution</strong>. Poor variable design is a
+            common root cause of flaky tests.</p>
+
+        <h3>Types of Variables (Automation Context)</h3>
+        <pre class="line-numbers"><code class="language-text">
+Variables
+├── Local Variables
+├── Instance Variables
+├── Static Variables
+└── Constants (static final)
+</code></pre>
+
+        <h3>1. Constants (static final)</h3>
+        <div class="code-tabs">
+            <div class="tab-header">
+                <button class="active" onclick="openTab(this,'var-const-sel')"><span class="badge badge-selenium">Selenium</span>
+                </button>
+                <button onclick="openTab(this,'var-const-java')"><span class="badge badge-java">Java</span></button>
+            </div>
+
+            <div id="var-const-sel" class="tab-content active">
+        <pre class="line-numbers"><code class="language-java">
+// Framework constants used in Selenium automation
+public class FrameworkConstants {
+  public static final int EXPLICIT_WAIT = 10;
+  public static final String BASE_URL = "https://test.app";
+}
+</code></pre>
+            </div>
+
+            <div id="var-const-java" class="tab-content">
+        <pre class="line-numbers"><code class="language-java">
+public class ConstantsExample {
+  public static final double PI = 3.14;
+}
+</code></pre>
+            </div>
+        </div>
+
+        <p><strong>Interview Tip (Senior QA):</strong> Avoid magic numbers; constants make frameworks configurable and
+            safe to maintain.</p>
+
+        <h3>2. Instance Variables</h3>
+        <div class="code-tabs">
+            <div class="tab-header">
+                <button class="active" onclick="openTab(this,'var-inst-sel')"><span class="badge badge-selenium">Selenium</span>
+                </button>
+                <button onclick="openTab(this,'var-inst-java')"><span class="badge badge-java">Java</span></button>
+            </div>
+
+            <div id="var-inst-sel" class="tab-content active">
+        <pre class="line-numbers"><code class="language-java">
+public class LoginPage {
+  private WebDriver driver;
+
+  public LoginPage(WebDriver driver) {
+    this.driver = driver;
+  }
+}
+</code></pre>
+            </div>
+
+            <div id="var-inst-java" class="tab-content">
+        <pre class="line-numbers"><code class="language-java">
+class User {
+  String name;
+  int age;
+}
+</code></pre>
+            </div>
+        </div>
+
+        <p><strong>Interview Tip:</strong> Instance variables are preferred in Page Objects to avoid shared state
+            issues.</p>
+
+        <h3>3. Static Variables – Use with Caution</h3>
+        <div class="code-tabs">
+            <div class="tab-header">
+                <button class="active" onclick="openTab(this,'var-static-sel')"><span class="badge badge-selenium">Selenium</span>
+                </button>
+                <button onclick="openTab(this,'var-static-java')"><span class="badge badge-java">Java</span></button>
+            </div>
+
+            <div id="var-static-sel" class="tab-content active">
+        <pre class="line-numbers"><code class="language-java">
+// Anti-pattern in Selenium (breaks parallel execution)
+public static WebDriver driver;
+</code></pre>
+            </div>
+
+            <div id="var-static-java" class="tab-content">
+        <pre class="line-numbers"><code class="language-java">
+class Counter {
+  static int count = 0;
+}
+</code></pre>
+            </div>
+        </div>
+
+        <p><strong>Senior Interview Insight:</strong> Static WebDriver variables cause flaky tests in parallel runs.
+            Prefer ThreadLocal.</p>
+
+        <h3>4. Local Variables</h3>
+        <div class="code-tabs">
+            <div class="tab-header">
+                <button class="active" onclick="openTab(this,'var-local-sel')"><span class="badge badge-selenium">Selenium</span>
+                </button>
+                <button onclick="openTab(this,'var-local-java')"><span class="badge badge-java">Java</span></button>
+            </div>
+
+            <div id="var-local-sel" class="tab-content active">
+        <pre class="line-numbers"><code class="language-java">
+public void validateErrorMessage() {
+  String actualError = errorMsg.getText();
+  Assert.assertEquals(actualError, "Invalid login");
+}
+</code></pre>
+            </div>
+
+            <div id="var-local-java" class="tab-content">
+        <pre class="line-numbers"><code class="language-java">
+public void printMessage() {
+  String message = "Hello";
+  System.out.println(message);
+}
+</code></pre>
+            </div>
+        </div>
+
+        <p><strong>Senior QA Takeaway:</strong> Correct variable scoping is critical for stable, parallel-friendly
+            automation frameworks.</p>
+    </section>
+
+    <section id="datatypes">
+        <h2>Data Types</h2>
+        <p>Data types in Java define <strong>what kind of data</strong> a variable can store and <strong>how much
+            memory</strong> it occupies. Java is a <strong>strongly and statically typed</strong> language, meaning type
+            checking happens at compile time.</p>
+
+        <h3>Classification of Data Types</h3>
+
+        <pre class="line-numbers"><code class="language-text">
+Data Types
+├── Primitive
+│   ├── byte
+│   ├── short
+│   ├── int
+│   ├── long
+│   ├── float
+│   ├── double
+│   ├── char
+│   └── boolean
+│
+└── Non-Primitive (Reference Types)
+    ├── String
+    ├── Arrays
+    ├── Classes
+    ├── Interfaces
+    └── Collections
+</code></pre>
+
+        <h3>1. Primitive Data Types</h3>
+        <p>Primitive data types store <strong>simple values</strong> directly in memory and are more
+            performance-efficient.</p>
+
+        <ul>
+            <li><strong>int</strong> – stores whole numbers</li>
+            <li><strong>double</strong> – stores decimal values</li>
+            <li><strong>char</strong> – stores a single character</li>
+            <li><strong>boolean</strong> – stores true or false</li>
+        </ul>
+
+        <pre class="line-numbers"><code class="language-java">
+int count = 10;
+double price = 99.99;
+char grade = 'A';
+boolean isActive = true;
+</code></pre>
+
+        <h3>2. Non-Primitive (Reference) Data Types</h3>
+        <p>Non-primitive data types store <strong>references to objects</strong>. They can store complex data and
+            support methods.</p>
+
+        <ul>
+            <li><strong>String</strong> – sequence of characters</li>
+            <li><strong>Array</strong> – fixed-size collection of elements</li>
+            <li><strong>Class / Object</strong> – user-defined data types</li>
+        </ul>
+
+        <pre class="line-numbers"><code class="language-java">
+String product = "Laptop";
+int[] numbers = {1, 2, 3, 4};
+
+class User {
+  String name;
+  int age;
+}
+</code></pre>
+
+        <p><strong>Interview Tip:</strong> Primitive variables store values directly, whereas non-primitive variables
+            store memory addresses (references).</p>
+    </section>
+
+    <section id="arrays">
+        <h2>Arrays – Java vs Selenium (Senior QA)</h2>
+        <p>Arrays represent <strong>fixed-size, index-based data structures</strong>. Senior QAs must understand arrays
+            deeply because they often appear in <strong>test data handling, API responses, browser capabilities, and
+                legacy frameworks</strong>.</p>
+
+        <h3>Key Characteristics</h3>
+        <ul>
+            <li>Fixed size (cannot grow dynamically)</li>
+            <li>Stores homogeneous data</li>
+            <li>Fast index-based access (O(1))</li>
+            <li>Less flexible than Collections</li>
+        </ul>
+
+        <h3>1. One-Dimensional Arrays</h3>
+        <div class="code-tabs">
+            <div class="tab-header">
+                <button class="active" onclick="openTab(this,'arr-1d-sel')"><span
+                        class="badge badge-selenium">Selenium</span></button>
+                <button onclick="openTab(this,'arr-1d-java')"><span class="badge badge-java">Java</span></button>
+            </div>
+
+            <div id="arr-1d-sel" class="tab-content active">
+        <pre class="line-numbers"><code class="language-java">
+// Example: browser arguments / capabilities
+String[] chromeOptions = {"--disable-notifications", "--start-maximized"};
+
+ChromeOptions options = new ChromeOptions();
+options.addArguments(chromeOptions);
+</code></pre>
+            </div>
+
+            <div id="arr-1d-java" class="tab-content">
+        <pre class="line-numbers"><code class="language-java">
+int[] numbers = {10, 20, 30};
+
+for (int num : numbers) {
+  System.out.println(num);
+}
+</code></pre>
+            </div>
+        </div>
+
+        <p><strong>Interview Tip:</strong> Arrays are preferred when size is known and performance is critical.</p>
+
+        <h3>2. Two-Dimensional Arrays</h3>
+        <div class="code-tabs">
+            <div class="tab-header">
+                <button class="active" onclick="openTab(this,'arr-2d-sel')"><span
+                        class="badge badge-selenium">Selenium</span></button>
+                <button onclick="openTab(this,'arr-2d-java')"><span class="badge badge-java">Java</span></button>
+            </div>
+
+            <div id="arr-2d-sel" class="tab-content active">
+        <pre class="line-numbers"><code class="language-java">
+// Data-driven testing (basic representation)
+String[][] credentials = {
+  {"admin", "admin123"},
+  {"user", "user123"}
+};
+
+username.sendKeys(credentials[0][0]);
+password.sendKeys(credentials[0][1]);
+</code></pre>
+            </div>
+
+            <div id="arr-2d-java" class="tab-content">
+        <pre class="line-numbers"><code class="language-java">
+int[][] matrix = {
+  {1, 2},
+  {3, 4}
+};
+
+System.out.println(matrix[1][0]);
+</code></pre>
+            </div>
+        </div>
+
+        <p><strong>Senior Interview Insight:</strong> In modern frameworks, arrays are often replaced by Lists or
+            external data providers, but understanding arrays is essential for legacy systems and low-level data
+            handling.</p>
+
+        <h3>Arrays vs Collections – Quick Comparison (Interview Ready)</h3>
+        <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; margin-top:1rem;">
+                <thead>
+                <tr style="background:#e5e7eb; text-align:left;">
+                    <th style="padding:8px; border:1px solid #cbd5f5;">Aspect</th>
+                    <th style="padding:8px; border:1px solid #cbd5f5;">Arrays</th>
+                    <th style="padding:8px; border:1px solid #cbd5f5;">Collections</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td style="padding:8px; border:1px solid #cbd5f5;">Size</td>
+                    <td style="padding:8px; border:1px solid #cbd5f5;">Fixed size</td>
+                    <td style="padding:8px; border:1px solid #cbd5f5;">Dynamic (can grow/shrink)</td>
+                </tr>
+                <tr>
+                    <td style="padding:8px; border:1px solid #cbd5f5;">Flexibility</td>
+                    <td style="padding:8px; border:1px solid #cbd5f5;">Less flexible</td>
+                    <td style="padding:8px; border:1px solid #cbd5f5;">Highly flexible</td>
+                </tr>
+                <tr>
+                    <td style="padding:8px; border:1px solid #cbd5f5;">Performance</td>
+                    <td style="padding:8px; border:1px solid #cbd5f5;">Slightly faster (less overhead)</td>
+                    <td style="padding:8px; border:1px solid #cbd5f5;">Slight overhead due to abstraction</td>
+                </tr>
+                <tr>
+                    <td style="padding:8px; border:1px solid #cbd5f5;">APIs / Utilities</td>
+                    <td style="padding:8px; border:1px solid #cbd5f5;">Limited (no built-in methods)</td>
+                    <td style="padding:8px; border:1px solid #cbd5f5;">Rich APIs (add, remove, stream)</td>
+                </tr>
+                <tr>
+                    <td style="padding:8px; border:1px solid #cbd5f5;">Common Selenium Usage</td>
+                    <td style="padding:8px; border:1px solid #cbd5f5;">Capabilities, fixed test data</td>
+                    <td style="padding:8px; border:1px solid #cbd5f5;">WebElements, test data, configs</td>
+                </tr>
+                <tr>
+                    <td style="padding:8px; border:1px solid #cbd5f5;">Senior Interview Expectation</td>
+                    <td style="padding:8px; border:1px solid #cbd5f5;">Know when NOT to use</td>
+                    <td style="padding:8px; border:1px solid #cbd5f5;">Default choice for frameworks</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="control">
+        <h2>Control Structures – Java vs Selenium (Senior QA)</h2>
+        <p>At senior level, control structures are evaluated based on <strong>readability, correctness, retry safety,
+            and impact on flakiness</strong>, especially in automation.</p>
+
+        <h3>1. Conditional Logic</h3>
+        <div class="code-tabs">
+            <div class="tab-header">
+                <button class="active" onclick="openTab(this,'ctrl-if-sel')"><span
+                        class="badge badge-selenium">Selenium</span></button>
+                <button onclick="openTab(this,'ctrl-if-java')"><span class="badge badge-java">Java</span></button>
+            </div>
+
+            <div id="ctrl-if-sel" class="tab-content active">
+        <pre class="line-numbers"><code class="language-java">
+if (errorMsg.isDisplayed()) {
+  Assert.fail(errorMsg.getText());
+}
+</code></pre>
+            </div>
+
+            <div id="ctrl-if-java" class="tab-content">
+        <pre class="line-numbers"><code class="language-java">
+int number = 7;
+if (number % 2 == 0) {
+  System.out.println("Even");
+} else {
+  System.out.println("Odd");
+}
+</code></pre>
+            </div>
+        </div>
+
+        <p><strong>Interview Tip:</strong> Avoid deep if-else chains in automation; they increase cyclomatic complexity
+            and hide failures.</p>
+
+        <h3>2. Looping & Retry Logic</h3>
+        <div class="code-tabs">
+            <div class="tab-header">
+                <button class="active" onclick="openTab(this,'ctrl-loop-sel')"><span class="badge badge-selenium">Selenium</span>
+                </button>
+                <button onclick="openTab(this,'ctrl-loop-java')"><span class="badge badge-java">Java</span></button>
+            </div>
+
+            <div id="ctrl-loop-sel" class="tab-content active">
+        <pre class="line-numbers"><code class="language-java">
+int attempts = 0;
+do {
+  try {
+    driver.findElement(By.id("submit")).click();
+    break;
+  } catch (Exception e) {
+    attempts++;
+  }
+} while (attempts < 3);
+</code></pre>
+            </div>
+
+            <div id="ctrl-loop-java" class="tab-content">
+        <pre class="line-numbers"><code class="language-java">
+for (int i = 0; i < 3; i++) {
+  System.out.println("Attempt " + i);
+}
+</code></pre>
+            </div>
+        </div>
+
+        <p><strong>Senior Insight:</strong> Custom retry loops are risky in Selenium. Prefer WebDriverWait; loops are
+            mainly for controlled retry scenarios.</p>
+    </section>
+
+    <section id="oop">
+        <h2>Object-Oriented Programming – Java vs Selenium</h2>
+        <p>Senior interviewers assess OOP through <strong>design intent and real framework usage</strong>, not
+            definitions.</p>
+
+        <h3>1. Abstraction</h3>
+        <div class="code-tabs">
+            <div class="tab-header">
+                <button class="active" onclick="openTab(this,'oop-abs-sel')"><span
+                        class="badge badge-selenium">Selenium</span></button>
+                <button onclick="openTab(this,'oop-abs-java')"><span class="badge badge-java">Java</span></button>
+            </div>
+
+            <div id="oop-abs-sel" class="tab-content active">
+        <pre class="line-numbers"><code class="language-java">
+WebDriver driver = new ChromeDriver();
+driver.get("https://example.com");
+</code></pre>
+            </div>
+
+            <div id="oop-abs-java" class="tab-content">
+        <pre class="line-numbers"><code class="language-java">
+interface Payment {
+  void pay();
+}
+</code></pre>
+            </div>
+        </div>
+
+        <h3>2. Polymorphism</h3>
+        <div class="code-tabs">
+            <div class="tab-header">
+                <button class="active" onclick="openTab(this,'oop-poly-sel')"><span class="badge badge-selenium">Selenium</span>
+                </button>
+                <button onclick="openTab(this,'oop-poly-java')"><span class="badge badge-java">Java</span></button>
+            </div>
+
+            <div id="oop-poly-sel" class="tab-content active">
+        <pre class="line-numbers"><code class="language-java">
+WebDriver driver = new FirefoxDriver();
+</code></pre>
+            </div>
+
+            <div id="oop-poly-java" class="tab-content">
+        <pre class="line-numbers"><code class="language-java">
+Vehicle v = new Car();
+v.move();
+</code></pre>
+            </div>
+        </div>
+
+        <p><strong>Senior Insight:</strong> Selenium heavily relies on abstraction and polymorphism. WebDriver is the
+            best real-world example.</p>
+    </section>
+
+    <section id="exceptions">
+        <h2>Exception Handling – Java vs Selenium</h2>
+
+        <h3>ThreadLocal WebDriver (Parallel Safety)</h3>
+        <div class="code-tabs">
+            <div class="tab-header">
+                <button class="active" onclick="openTab(this,'tl-sel')"><span
+                        class="badge badge-selenium">Selenium</span></button>
+                <button onclick="openTab(this,'tl-java')"><span class="badge badge-java">Java</span></button>
+            </div>
+
+            <div id="tl-sel" class="tab-content active">
+      <pre class="line-numbers"><code class="language-java">
+public class DriverManager {
+  private static ThreadLocal<WebDriver> driver = new ThreadLocal<>();
+
+  public static WebDriver getDriver() {
+    return driver.get();
+  }
+
+  public static void setDriver(WebDriver drv) {
+    driver.set(drv);
+  }
+}
+</code></pre>
+            </div>
+
+            <div id="tl-java" class="tab-content">
+      <pre class="line-numbers"><code class="language-java">
+ThreadLocal<Integer> count = ThreadLocal.withInitial(() -> 0);
+</code></pre>
+            </div>
+        </div>
+
+        <p><strong>Senior Interview Tip:</strong> ThreadLocal is mandatory for parallel Selenium execution. Static
+            WebDriver is a red flag.</p>
+
+
+        <h2>Exception Handling – Java vs Selenium</h2>
+
+        <div class="code-tabs">
+            <div class="tab-header">
+                <button class="active" onclick="openTab(this,'ex-sel')"><span
+                        class="badge badge-selenium">Selenium</span></button>
+                <button onclick="openTab(this,'ex-java')"><span class="badge badge-java">Java</span></button>
+            </div>
+
+            <div id="ex-sel" class="tab-content active">
+      <pre class="line-numbers"><code class="language-java">
+WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+wait.until(ExpectedConditions.elementToBeClickable(By.id("submit"))).click();
+</code></pre>
+            </div>
+
+            <div id="ex-java" class="tab-content">
+      <pre class="line-numbers"><code class="language-java">
+try {
+  int a = 10 / 0;
+} catch (ArithmeticException e) {
+  System.out.println("Error handled");
+}
+</code></pre>
+            </div>
+        </div>
+
+        <p><strong>Interview Tip:</strong> Never swallow Selenium exceptions inside tests.</p>
+    </section>
+
+    <section id="collections">
+        <h2>Collections – Senior QA & Selenium Focus</h2>
+        <p>In automation frameworks, collections are heavily used for <strong>handling WebElements, test data,
+            configurations, and runtime states</strong>. Senior QAs are expected to choose the right collection based on
+            <strong>ordering, uniqueness, performance, and thread-safety</strong>.</p>
+
+        <h3>Java Collections Hierarchy (Complete – Interview View)</h3>
+        <pre class="line-numbers"><code class="language-text">
+Iterable
+└── Collection
+    ├── List
+    │   ├── ArrayList
+    │   ├── LinkedList
+    │   └── Vector
+    │
+    ├── Set
+    │   ├── HashSet
+    │   ├── LinkedHashSet
+    │   └── TreeSet
+    │
+    └── Queue
+        ├── PriorityQueue
+        └── Deque
+
+Map (does NOT extend Collection)
+├── HashMap
+├── LinkedHashMap
+├── TreeMap
+└── Hashtable
+</code></pre>
+
+        <div class="highlight-boxes">
+            <div class="highlight-box">
+                <h4>ArrayList</h4>
+                <p>Ordered, index-based List implementation. Most used in Selenium for handling WebElements.</p>
+            </div>
+            <div class="highlight-box">
+                <h4>HashSet</h4>
+                <p>Unordered Set implementation. Used to eliminate duplicates in UI data validations.</p>
+            </div>
+            <div class="highlight-box">
+                <h4>HashMap</h4>
+                <p>Key-value storage used for test data, configuration, and runtime context.</p>
+            </div>
+        </div>
+
+        <h3>1. ArrayList</h3>
+        <p><strong>ArrayList</strong> is an ordered, index-based collection that allows duplicate elements. It is the
+            most commonly used collection in Selenium automation.</p>
+
+        <h4>Key Features</h4>
+        <ul>
+            <li>Maintains insertion order</li>
+            <li>Allows duplicate elements</li>
+            <li>Fast random access (O(1))</li>
+            <li>Not thread-safe</li>
+        </ul>
+
+        <div class="code-tabs">
+            <div class="tab-header">
+                <button class="active" onclick="openTab(this, 'arraylist-selenium')"><span class="badge badge-selenium">Selenium</span>
+                </button>
+                <button onclick="openTab(this, 'arraylist-java')"><span class="badge badge-java">Java</span></button>
+            </div>
+
+            <div id="arraylist-selenium" class="tab-content active">
+        <pre class="line-numbers"><code class="language-java">
+List<WebElement> links = driver.findElements(By.tagName("a"));
+
+for (WebElement link : links) {
+  System.out.println(link.getText());
+}
+</code></pre>
+            </div>
+
+            <div id="arraylist-java" class="tab-content">
+        <pre class="line-numbers"><code class="language-java">
+List<String> names = new ArrayList<>();
+names.add("Alice");
+names.add("Bob");
+
+for (String name : names) {
+  System.out.println(name);
+}
+</code></pre>
+            </div>
+        </div>
+
+        <p><strong>Interview Tip (Senior QA):</strong> <code>ArrayList</code> is ideal when order matters (e.g., UI
+            lists). Avoid sharing it across threads in parallel execution.</p>
+
+        <h3>2. HashSet</h3>
+        <p><strong>HashSet</strong> stores unique elements and does not maintain insertion order.</p>
+
+        <div class="code-tabs">
+            <div class="tab-header">
+                <button class="active" onclick="openTab(this,'hashset-sel')"><span
+                        class="badge badge-selenium">Selenium</span></button>
+                <button onclick="openTab(this,'hashset-java')"><span class="badge badge-java">Java</span></button>
+            </div>
+
+            <div id="hashset-sel" class="tab-content active">
+        <pre class="line-numbers"><code class="language-java">
+List<WebElement> links = driver.findElements(By.tagName("a"));
+Set<String> urls = new HashSet<>();
+
+for (WebElement link : links) {
+  urls.add(link.getAttribute("href"));
+}
+System.out.println(urls.size());
+</code></pre>
+            </div>
+
+            <div id="hashset-java" class="tab-content">
+        <pre class="line-numbers"><code class="language-java">
+Set<Integer> numbers = new HashSet<>();
+numbers.add(1);
+numbers.add(1);
+numbers.add(2);
+System.out.println(numbers);
+</code></pre>
+            </div>
+        </div>
+
+        <p><strong>Interview Tip (Senior QA):</strong> HashSet is ideal for detecting duplicate UI data.</p>
+
+        <h3>3. HashMap</h3>
+        <p><strong>HashMap</strong> stores key-value pairs for data-driven automation.</p>
+
+        <div class="code-tabs">
+            <div class="tab-header">
+                <button class="active" onclick="openTab(this,'hashmap-sel')"><span
+                        class="badge badge-selenium">Selenium</span></button>
+                <button onclick="openTab(this,'hashmap-java')"><span class="badge badge-java">Java</span></button>
+            </div>
+
+            <div id="hashmap-sel" class="tab-content active">
+        <pre class="line-numbers"><code class="language-java">
+Map<String,String> data = new HashMap<>();
+data.put("user","admin");
+data.put("pwd","admin123");
+
+username.sendKeys(data.get("user"));
+password.sendKeys(data.get("pwd"));
+</code></pre>
+            </div>
+
+            <div id="hashmap-java" class="tab-content">
+        <pre class="line-numbers"><code class="language-java">
+Map<Integer,String> users = new HashMap<>();
+users.put(1,"Admin");
+users.put(2,"Guest");
+System.out.println(users.get(1));
+</code></pre>
+            </div>
+        </div>
+
+        <p><strong>Interview Tip (Senior QA):</strong> Use ConcurrentHashMap in parallel executions.</p>
+
+        <p><strong>Senior Interview Insight:</strong> Choosing the wrong collection can lead to flaky tests, performance
+            bottlenecks, and concurrency issues. Senior QAs justify collection choices based on use-case, not habit.</p>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Core Java Learning | Static HTML + CSS</p>
+</footer>
+<!-- Prism.js -->
+<script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-java.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs/plugins/line-numbers/prism-line-numbers.min.js"></script>
+
+
+<script>
+    function openTab(btn,id){
+      const box = btn.closest('.code-tabs');
+      box.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+      box.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+      btn.classList.add('active');
+      box.querySelector('#'+id).classList.add('active');
+    }
+</script>
+
+<!-- ===== Phase 1 Enhancements JS (Scroll Spy only) ===== -->
+<script>
+    /* Scroll Spy */
+    const sections = document.querySelectorAll('main section');
+    const navLinks = document.querySelectorAll('nav a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (pageYOffset >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+</script>
+</body>
+</html>
